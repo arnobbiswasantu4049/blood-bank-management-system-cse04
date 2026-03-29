@@ -131,9 +131,26 @@ def show():
             ORDER BY d.total_donations DESC LIMIT 10
         """)
         if top_donors:
-            df_td = pd.DataFrame(top_donors)
-            df_td.columns = ['Name','Roll','Blood Group','Total Donations','Last Donation']
-            st.dataframe(df_td, use_container_width=True, hide_index=True)
+            from views.table_helper import render_table
+            bg_colors = {
+                'A+': '#ef4444', 'A-': '#f97316', 'B+': '#3b82f6', 'B-': '#8b5cf6',
+                'AB+': '#22c55e', 'AB-': '#14b8a6', 'O+': '#eab308', 'O-': '#ec4899'
+            }
+            rows = []
+            for d in top_donors:
+                bg = str(d['blood_group'])
+                color = bg_colors.get(bg, '#ef4444')
+                rows.append([
+                    str(d['name']),
+                    "<span style=\"color:rgba(255,255,255,0.55);\">" + str(d['roll']) + "</span>",
+                    "<b style=\"color:" + color + ";\">" + bg + "</b>",
+                    "<b style=\"color:#22c55e;\">" + str(d['total_donations']) + "x</b>",
+                    str(d['last_donation_date'] or 'N/A'),
+                ])
+            st.markdown(render_table(
+                ["Name", "Roll", "Blood Group", "Total Donations", "Last Donation"],
+                rows
+            ), unsafe_allow_html=True)
 
     # ── Tab 3: Request Analysis ──
     with tab3:

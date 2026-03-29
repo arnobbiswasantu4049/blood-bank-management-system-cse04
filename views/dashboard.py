@@ -68,7 +68,7 @@ def show():
     # ── Metric cards ──
     total_students  = run_query("SELECT COUNT(*) AS c FROM students")[0]['c']
     total_donors    = run_query("SELECT COUNT(*) AS c FROM donors")[0]['c']
-    total_patients  = run_query("SELECT COUNT(*) AS c FROM patients")[0]['c']
+    total_patients  = run_query("SELECT COUNT(DISTINCT patient_id) AS c FROM blood_requests WHERE status='Pending'")[0]['c']
     pending_req     = run_query("SELECT COUNT(*) AS c FROM blood_requests WHERE status='Pending'")[0]['c']
     total_units     = run_query("SELECT SUM(units_available) AS c FROM blood_stock")[0]['c'] or 0
     total_donations = run_query("SELECT COUNT(*) AS c FROM donations")[0]['c']
@@ -110,6 +110,8 @@ def show():
                 hole=0.5,
                 marker=dict(colors=colors, line=dict(color='rgba(0,0,0,0.3)', width=2)),
                 textinfo='label+percent',
+                texttemplate='%{label}<br>%{value} (%{percent})',
+                insidetextorientation='radial',
                 textfont=dict(color='#fff', size=13),
                 pull=[0.05 if i == 0 else 0 for i in range(len(df))]
             ))
