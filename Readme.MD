@@ -251,7 +251,7 @@ Assistant Professor, Department of Computer Science & Engineering, NITER
 
 ### Developed By
 
-| Name | Roll |
+| Name | ID |
 |---|---|
 | Arnob Biswas Antu | CS-2304049 |
 
